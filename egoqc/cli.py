@@ -34,6 +34,7 @@ def run_pipeline(
     split: str = "eval",
     cfg: QCConfig = QCConfig(),
     eval_dev: bool = False,
+    clip_ids: list[str] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     t_start = time.time()
     metas = load_metadata(data_dir)
@@ -41,7 +42,11 @@ def run_pipeline(
     vocab = load_vocabularies(data_dir)
 
     target_metas = sorted(
-        [m for m in metas.values() if m.split == split],
+        [
+            m
+            for m in metas.values()
+            if m.split == split and (not clip_ids or m.clip_id in clip_ids)
+        ],
         key=lambda m: m.clip_id,
     )
     print(f"[egoqc] Running QC on {len(target_metas)} '{split}' clips...", flush=True)
@@ -134,18 +139,21 @@ def run_pipeline(
         columns=["clip_id", "segment_id", "problem", "verb", "noun", "start_s", "end_s", "note"],
     )
 
-    if split == "eval":
+    if split == "eval" and not clip_ids:
         write_predictions(pred_rows, data_dir / "predictions_template.csv", out_dir / "predictions.csv")
         write_label_flags(flag_rows, out_dir / "label_flags.csv")
     else:
-        preds_df.to_csv(out_dir / f"{split}_predictions.csv", index=False)
-        write_label_flags(flag_rows, out_dir / f"{split}_label_flags.csv")
+        prefix = "subset_" if clip_ids else f"{split}_"
+        preds_df.to_csv(out_dir / f"{prefix}predictions.csv", index=False)
+        write_label_flags(flag_rows, out_dir / f"{prefix}label_flags.csv")
 
     print(f"[egoqc] Done '{split}' in {time.time() - t_start:.1f}s. Verdict counts: {preds_df['verdict'].value_counts().to_dict()}", flush=True)
     print(f"[egoqc] Total label flags emitted: {len(flags_df)}", flush=True)
 
     if eval_dev and split == "dev":
         key_df = pd.read_csv(data_dir / "dev_quality_key.csv").fillna("")
+        if clip_ids:
+            key_df = key_df[key_df["clip_id"].isin(clip_ids)]
         v_eval = evaluate_dev_verdicts(preds_df, key_df)
         l_eval = evaluate_dev_labels(flags_df, key_df)
         print("\n=== DEV VERDICT EVALUATION ===", flush=True)
@@ -175,8 +183,15 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=Path("."))
     parser.add_argument("--split", choices=["dev", "eval"], default="eval")
     parser.add_argument("--eval-dev", action="store_true", help="Evaluate against dev_quality_key.csv when --split dev")
+    parser.add_argument("--clip-ids", nargs="+", default=None, help="Optional subset of clip IDs for quick demo runs")
     args = parser.parse_args()
-    run_pipeline(data_dir=args.data_dir, out_dir=args.out_dir, split=args.split, eval_dev=args.eval_dev)
+    run_pipeline(
+        data_dir=args.data_dir,
+        out_dir=args.out_dir,
+        split=args.split,
+        eval_dev=args.eval_dev,
+        clip_ids=args.clip_ids,
+    )
 
 
 if __name__ == "__main__":
