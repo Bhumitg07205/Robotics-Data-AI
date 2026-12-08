@@ -1,0 +1,9 @@
+clip_id,segment_id,problem,verb,noun,start_s,end_s,note
+c_43f8,,missing_action,look,lid,0.5,3.7,unlabelled active gap hand=1.00 corr=0.22
+c_5013,,labels_from_other_clip,,,,,mean_noun_max=0.0420 frac_low=1.00
+c_6c58,,labels_from_other_clip,,,,,mean_noun_max=0.0439 frac_low=1.00
+c_7857,,missing_action,wash,spoon,15.5,17.7,unlabelled active gap hand=1.00 corr=0.43
+c_8f40,,labels_from_other_clip,,,,,mean_noun_max=0.0444 frac_low=0.75
+c_e4fa,,labels_from_other_clip,,,,,mean_noun_max=0.0346 frac_low=1.00
+c_f7f9,s13,invented_action,take,liquid:washing,20.72,21.64,in_sim=0.004 best_sim=0.051
+c_f9a4,s3,invented_action,put,board:chopping,9.76,11.48,in_sim=0.015 best_sim=0.053

@@ -1,0 +1,81 @@
+clip_id,verdict,defects,note
+c_00ed,pass,,
+c_05a1,fail,hands_not_visible;no_task,hands absent max_gap=20.0s absent_frac=1.00; 0 action segments and no active task
+c_0ddf,pass,,
+c_173e,pass,,
+c_19ec,pass,,
+c_1da7,pass,,
+c_1fa6,pass,,
+c_20b6,pass,,
+c_2501,fail,hands_not_visible,hands absent max_gap=12.4s absent_frac=0.68
+c_28ec,fail,dropped_or_frozen_frames,frozen_frames=18
+c_2b9d,pass,,
+c_2c6e,review,motion_blur,"motion_blur_review(abs=2.32s,rel=2.32s)"
+c_381a,fail,motion_blur,motion_blur_fail=10.24s (frac=0.57)
+c_390c,fail,hands_not_visible,hands absent max_gap=11.6s absent_frac=0.57
+c_3da4,fail,motion_blur;hands_not_visible,motion_blur_fail=5.12s (frac=0.51); hands absent stretch=6.0s
+c_3e29,pass,,
+c_43f8,fail,wrong_labels,missing_action(clip)
+c_4540,pass,,
+c_47e6,pass,,
+c_4848,review,motion_blur;hands_not_visible,"motion_blur_review(abs=0.96s,rel=0.48s); hands absent stretch=5.6s"
+c_48c5,review,motion_blur,"motion_blur_review(abs=1.20s,rel=1.36s)"
+c_4b73,review,dropped_or_frozen_frames,frozen_frames=10
+c_5013,fail,dropped_or_frozen_frames;wrong_labels,dropped_frames_jump@2.20s (flow90=7.6)
+c_54cd,review,motion_blur,"motion_blur_review(abs=1.80s,rel=1.80s)"
+c_5911,pass,,
+c_59ac,pass,,
+c_5d36,pass,,
+c_5fb5,fail,dark;motion_blur,dark_fail=4.08s; motion_blur_fail=4.64s (frac=0.94)
+c_62c4,fail,broken_file,"broken_file: decode_errors=1, truncated n_dec=295/502 dur=11.76/20.08s"
+c_6686,pass,,
+c_6c58,fail,wrong_labels,
+c_6d21,review,motion_blur,"motion_blur_review(abs=1.76s,rel=3.28s)"
+c_74c4,pass,,
+c_7857,fail,wrong_labels,missing_action(clip)
+c_7e09,review,hands_not_visible,hands absent stretch=7.6s
+c_86b3,pass,,
+c_8831,pass,,
+c_887e,review,hands_not_visible,hands absent stretch=4.0s
+c_8b39,pass,,
+c_8f40,fail,wrong_labels,
+c_982d,pass,,
+c_99e1,pass,,
+c_9b49,review,motion_blur,"motion_blur_review(abs=1.27s,rel=1.33s)"
+c_9cb3,review,motion_blur,"motion_blur_review(abs=1.13s,rel=0.60s)"
+c_9dca,pass,,
+c_a0a1,fail,hands_not_visible,hands absent max_gap=8.4s absent_frac=0.81
+c_a344,review,motion_blur,"motion_blur_review(abs=2.08s,rel=2.48s)"
+c_a3f7,review,hands_not_visible,hands absent stretch=4.0s
+c_a560,pass,,
+c_a675,pass,,
+c_a8f0,pass,,
+c_ad1c,fail,hands_not_visible,hands absent max_gap=14.0s absent_frac=0.85
+c_b25c,review,motion_blur;hands_not_visible,"motion_blur_review(abs=1.04s,rel=1.12s); hands absent stretch=5.6s"
+c_b440,pass,,
+c_b638,pass,,
+c_b721,fail,motion_blur;hands_not_visible,"motion_blur_review(abs=1.20s,rel=1.40s); hands absent max_gap=10.4s absent_frac=0.80"
+c_bbb6,pass,,
+c_be46,pass,,
+c_be6c,review,hands_not_visible,hands absent stretch=6.0s
+c_c067,pass,,
+c_c390,fail,hands_not_visible,hands absent max_gap=8.4s absent_frac=0.75
+c_c6d3,pass,,
+c_cd26,review,motion_blur;hands_not_visible,"motion_blur_review(abs=1.20s,rel=1.20s); hands absent stretch=6.0s"
+c_cd6b,pass,,
+c_cde9,pass,,
+c_d5d9,fail,hands_not_visible,hands absent max_gap=9.2s absent_frac=0.73
+c_dba3,pass,,
+c_ddb2,review,motion_blur,"motion_blur_review(abs=1.04s,rel=0.72s)"
+c_e336,pass,,
+c_e4fa,fail,wrong_labels,
+c_e502,pass,,
+c_e5d9,fail,dropped_or_frozen_frames,frozen_frames=18
+c_e691,pass,,
+c_e87d,fail,motion_blur,motion_blur_fail=3.27s (frac=0.16)
+c_ef09,fail,hands_not_visible,hands absent max_gap=8.4s absent_frac=0.68
+c_f61b,pass,,
+c_f66c,pass,,
+c_f7f9,fail,motion_blur;wrong_labels,motion_blur_fail=3.28s (frac=0.26); invented_action(s13)
+c_f9a4,fail,hands_not_visible;wrong_labels,hands absent max_gap=12.8s absent_frac=0.57; invented_action(s3)
+c_ff49,fail,motion_blur,motion_blur_fail=3.36s (frac=0.28)

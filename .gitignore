@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+egoqc_takehome_v1/
+egoqc_takehome_v1.zip
+Egocentric Video QC Take-home Assignment.pdf
+models/
+outputs/
+weights/
+.cache/
+*.tmp
